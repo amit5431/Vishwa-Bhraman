@@ -1,0 +1,50 @@
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  background: #f8fafc;
+  color: #0f172a;
+  min-height: 100vh;
+}
+
+body.dark-mode,
+body.dark-mode #root,
+body.dark-mode html {
+  background: #2d2d2d;
+  color: #e2e8f0;
+}
+
+body.dark-mode a,
+body.dark-mode p,
+body.dark-mode span,
+body.dark-mode button {
+  color: #e2e8f0;
+}
+
+.dark-mode-button {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 999;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: #ffffff;
+  color: #0f172a;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.dark-mode-button:hover {
+  transform: translateY(-1px);
+  background-color: #e2e8f0;
+}
+
+.dark-mode .dark-mode-button {
+  background: #1f2937;
+  color: #e2e8f0;
+  border-color: rgba(226, 232, 240, 0.12);
+}

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Welcome to Firebase Hosting</title>
+    <link rel="stylesheet" href="/styles.css">
+
+    <!-- update the version number as needed -->
+    <script defer src="/__/firebase/12.3.0/firebase-app-compat.js"></script>
+    <!-- include only the Firebase features as you need -->
+    <script defer src="/__/firebase/12.3.0/firebase-auth-compat.js"></script>
+    <script defer src="/__/firebase/12.3.0/firebase-database-compat.js"></script>
+    <script defer src="/__/firebase/12.3.0/firebase-firestore-compat.js"></script>
+    <script defer src="/__/firebase/12.3.0/firebase-functions-compat.js"></script>
+    <script defer src="/__/firebase/12.3.0/firebase-messaging-compat.js"></script>
+    <script defer src="/__/firebase/12.3.0/firebase-storage-compat.js"></script>
+    <script defer src="/__/firebase/12.3.0/firebase-analytics-compat.js"></script>
+    <script defer src="/__/firebase/12.3.0/firebase-remote-config-compat.js"></script>
+    <script defer src="/__/firebase/12.3.0/firebase-performance-compat.js"></script>
+    <!-- 
+      initialize the SDK after all desired features are loaded, set useEmulator to false
+      to avoid connecting the SDK to running emulators.
+    -->
+    <script defer src="/__/firebase/init.js?useEmulator=true"></script>
+  </head>
+  <body>
+    <div id="message">
+      <h2>Welcome</h2>
+      <h1>Firebase Hosting Setup Complete</h1>
+      <p>You're seeing this because you've successfully setup Firebase Hosting. Now it's time to go build something extraordinary!</p>
+      <a target="_blank" href="https://firebase.google.com/docs/hosting/">Open Hosting Documentation</a>
+      <div class="controls">
+        <label for="nameInput">Personalize your greeting</label>
+        <input id="nameInput" type="text" placeholder="Enter your name">
+        <button id="updateButton" type="button">Set greeting</button>
+        <button id="toggleThemeButton" type="button">Switch theme</button>
+        <button id="featureToggleButton" type="button">Show loaded features</button>
+      </div>
+      <div id="featurePanel" class="status-panel hidden">
+        <p id="featureList">Firebase SDK loaded with …</p>
+      </div>
+    </div>
+    <p id="load">Firebase SDK Loading&hellip;</p>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const loadEl = document.querySelector('#load');
+        const nameInput = document.querySelector('#nameInput');
+        const updateButton = document.querySelector('#updateButton');
+        const toggleThemeButton = document.querySelector('#toggleThemeButton');
+        const featureToggleButton = document.querySelector('#featureToggleButton');
+        const featurePanel = document.querySelector('#featurePanel');
+        const featureList = document.querySelector('#featureList');
+        const heading = document.querySelector('#message h1');
+        const messageParagraph = document.querySelector('#message p');
+
+        const getFeatures = () => {
+          try {
+            const app = firebase.app();
+            return [
+              'auth',
+              'database',
+              'firestore',
+              'functions',
+              'messaging',
+              'storage',
+              'analytics',
+              'remoteConfig',
+              'performance',
+            ].filter((feature) => typeof app[feature] === 'function');
+          } catch (e) {
+            console.error(e);
+            return [];
+          }
+        };
+
+        const loadedFeatures = getFeatures();
+        loadEl.textContent = loadedFeatures.length
+          ? `Firebase SDK loaded with ${loadedFeatures.join(', ')}`
+          : 'Firebase SDK loaded. No features detected.';
+
+        featureList.textContent = loadedFeatures.length
+          ? `Available features: ${loadedFeatures.join(', ')}`
+          : 'No Firebase features available yet.';
+
+        updateButton.addEventListener('click', function () {
+          const name = nameInput.value.trim();
+          if (name) {
+            heading.textContent = `Hello ${name}!`;
+            messageParagraph.textContent = 'Your Firebase hosting page is ready to explore.';
+          } else {
+            heading.textContent = 'Firebase Hosting Setup Complete';
+            messageParagraph.textContent = "You're seeing this because you've successfully setup Firebase Hosting. Now it's time to go build something extraordinary!";
+          }
+        });
+
+        toggleThemeButton.addEventListener('click', function () {
+          document.body.classList.toggle('dark-theme');
+          const isDark = document.body.classList.contains('dark-theme');
+          toggleThemeButton.textContent = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+        });
+
+        featureToggleButton.addEventListener('click', function () {
+          featurePanel.classList.toggle('hidden');
+          const isHidden = featurePanel.classList.contains('hidden');
+          featureToggleButton.textContent = isHidden ? 'Show loaded features' : 'Hide loaded features';
+        });
+
+        nameInput.addEventListener('keydown', function (event) {
+          if (event.key === 'Enter') {
+            updateButton.click();
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
